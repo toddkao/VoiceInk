@@ -15,7 +15,6 @@ class SystemInfoService {
         APP INFORMATION:
         App Version: \(getAppVersion())
         Build Version: \(getBuildVersion())
-        License Status: \(getLicenseStatus())
 
         OPERATING SYSTEM:
         macOS Version: \(ProcessInfo.processInfo.operatingSystemVersionString)
@@ -191,19 +190,6 @@ class SystemInfoService {
         @unknown default:
             return "Unknown"
         }
-    }
-
-    private func getLicenseStatus() -> String {
-        let userDefaults = UserDefaults.standard
-
-        // Check for existing license key and activation
-        if let _ = userDefaults.licenseKey {
-            if userDefaults.activationId != nil || !userDefaults.bool(forKey: "VoiceInkLicenseRequiresActivation") {
-                return "Licensed (Pro)"
-            }
-        }
-
-        return "Not Licensed"
     }
 
     private func getCurrentLanguage() -> String {
